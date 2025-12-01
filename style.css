@@ -1,0 +1,369 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* Top navigation */
+nav {
+  background: #007bff;
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 14px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Headings */
+h1, h2 {
+  text-align: center;
+  margin: 20px 0;
+  color: #007bff;
+}
+
+/* Cards grid */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: #007bff;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+p {
+  line-height: 1.6;
+}
+/* ===== ABOUT PAGE SPECIAL STYLING ===== */
+
+.about-page h1 {
+  font-size: 2.2rem;
+  letter-spacing: 0.5px;
+}
+
+.about-page .service-grid {
+  margin-top: 24px;
+  max-width: 900px;        /* total width of 3 cards */
+  margin-left: auto;       /* center horizontally */
+  margin-right: auto;      /* center horizontally */
+}
+
+.about-page .card {
+  text-align: left;
+  border-left: 5px solid #007bff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff, #f5f9ff);
+}
+
+.about-page .card h2 {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.about-page .card p {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+
+/* Team card ko thoda highlight */
+.about-page .card:last-child {
+  border-left-color: #007bff;
+  background: linear-gradient(135deg, #ffffff, #f4fff6);
+}
+
+
+/* Footer */
+footer {
+  background: #007bff;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* =========  RESPONSIVE BREAKPOINTS  ========= */
+
+/* Tablets (portrait & small laptops) */
+@media (max-width: 992px) {
+  .container {
+    padding: 12px;
+  }
+  nav a {
+    margin: 0 10px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 768px) {
+  nav {
+    text-align: left;
+  }
+  nav a {
+    display: inline-block;
+    margin: 6px 8px 6px 0;
+    font-size: 0.9rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  .service-grid {
+    grid-template-columns: 1fr;   /* ek column – mobile friendly */
+  }
+  .card {
+    padding: 1.2rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  nav {
+    padding: 0.6rem 0.8rem;
+  }
+  nav a {
+    display: block;
+    margin: 4px 0;
+  }
+  .container {
+    padding: 10px;
+  }
+}
+/* Contact form layout */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.contact-form, .contact-info {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.contact-info h2 {
+  margin-bottom: 10px;
+}
+
+/* mobile ke liye contact layout */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== AUTH PAGES (USER LOGIN / REGISTER) ===== */
+
+body.auth-bg {
+  background: linear-gradient(135deg, #007bff, #00c9a7);
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;       /* vertically center */
+  justify-content: center;   /* horizontally center */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.8rem 1.6rem;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+  animation: authFadeIn 0.4s ease-out;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 14px;
+  color: #007bff;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 9px 11px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.auth-card .btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* small animation */
+@keyframes authFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    margin: 0 12px;
+    padding: 1.4rem 1.2rem;
+  }
+}
+/* ===== AUTH PAGES (USER LOGIN / REGISTER) ===== */
+
+body.auth-bg {
+  background: linear-gradient(135deg, #007bff, #00c9a7);
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;       /* vertical center */
+  justify-content: center;   /* horizontal center */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.8rem 1.6rem;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+  animation: authFadeIn 0.4s ease-out;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 14px;
+  color: #007bff;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 9px 11px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.auth-card .btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* chhota animation */
+@keyframes authFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    margin: 0 12px;
+    padding: 1.4rem 1.2rem;
+  }
+}

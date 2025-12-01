@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Login - Local Service Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-bg">
+  <div class="container auth-container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <section class="auth-wrapper">
+      <div class="auth-card">
+        <h1>User Login</h1>
+
+        <label>Email</label>
+        <input type="email" id="userLoginEmail" placeholder="user@example.com" required />
+
+        <label>Password</label>
+        <input type="password" id="userLoginPassword" placeholder="Your password" required />
+
+        <button class="btn" type="button" onclick="realUserLogin()">Login</button>
+
+        <p style="margin-top:10px; font-size:0.9rem; text-align:center;">
+          New user?
+          <a href="user-register.html">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <footer>&copy; 2025 Local Service Finder</footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyD_H3dhzIdvZ1G5zCjnCwei3q3kQd88mZA",
+      authDomain: "local-service-finder-58e71.firebaseapp.com",
+      projectId: "local-service-finder-58e71",
+      storageBucket: "local-service-finder-58e71.appspot.com",
+      messagingSenderId: "47279951698",
+      appId: "1:47279951698:web:0e6f0157598ad8ab2db48b",
+      measurementId: "G-ZCWVYQPT9K"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    const db = firebase.firestore();  
+  </script>
+
+  <script src="index.js"></script>
+
+</body>
+</html>

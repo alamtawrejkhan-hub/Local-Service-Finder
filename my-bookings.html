@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings - Local Service Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-bg">
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main style="max-width:900px; margin:20px auto; background:#fff; border-radius:12px; padding:20px;">
+      <h1>My Bookings</h1>
+      <p id="userInfo" style="margin-bottom:15px; font-weight:600;"></p>
+
+      <div id="userBookingsList">
+        <p>Loading your bookings...</p>
+      </div>
+    </main>
+  </div>
+
+  <footer>&copy; 2025 Local Service Finder</footer>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyD_H3dhzIdvZ1G5zCjnCwei3q3kQd88mZA",
+      authDomain: "local-service-finder-58e71.firebaseapp.com",
+      projectId: "local-service-finder-58e71",
+      storageBucket: "local-service-finder-58e71.appspot.com",
+      messagingSenderId: "47279951698",
+      appId: "1:47279951698:web:0e6f0157598ad8ab2db48b",
+      measurementId: "G-ZCWVYQPT9K"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    async function loadUserBookings(uid) {
+      const list = document.getElementById('userBookingsList');
+      list.innerHTML = '<p>Loading your bookings...</p>';
+
+      try {
+        const snap = await db.collection('bookings')
+          .where('userId', '==', uid)
+          .get();
+
+        if (snap.empty) {
+          list.innerHTML = '<p>You have no bookings yet.</p>';
+          return;
+        }
+
+        list.innerHTML = '';
+        snap.forEach(doc => {
+          const b = doc.data();
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          let statusColor =
+            b.status === 'accepted' ? '#16a34a' :
+            b.status === 'rejected' ? '#dc2626' :
+            '#f97316'; // pending
+
+          card.innerHTML = `
+            <h3>${b.providerName} (${b.serviceType})</h3>
+            <p>Your phone: ${b.userPhone}</p>
+            <p>
+              Status:
+              <span style="font-weight:600; color:${statusColor}; text-transform:capitalize;">
+                ${b.status}
+              </span>
+            </p>
+          `;
+          list.appendChild(card);
+        });
+      } catch (err) {
+        console.error(err);
+        list.innerHTML = '<p>' + err.message + '</p>';
+      }
+    }
+
+    firebase.auth().onAuthStateChanged(async (user) => {
+      const info = document.getElementById('userInfo');
+
+      if (!user) {
+        info.textContent = 'Please login as user.';
+        document.getElementById('userBookingsList').innerHTML =
+          '<p>You are not logged in.</p>';
+        return;
+      }
+
+      info.textContent = `Logged in as: ${user.email}`;
+      loadUserBookings(user.uid);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Login - Local Service Finder</title>
+</head>
+<body style="margin:0; font-family: Arial, sans-serif; background:linear-gradient(135deg,#007bff,#00c9a7);">
+
+  <!-- Top container for nav + content -->
+  <div style="min-height:100vh; display:flex; flex-direction:column;">
+
+    <!-- Navbar -->
+    <nav style="background:#0056c7; padding:12px 40px; display:flex; gap:20px;">
+      <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Home</a>
+      <a href="dashboard.html" style="color:#fff; text-decoration:none; font-weight:600;">Services</a>
+      <a href="about.html" style="color:#fff; text-decoration:none; font-weight:600;">About</a>
+      <a href="contact.html" style="color:#fff; text-decoration:none; font-weight:600;">Contact</a>
+    </nav>
+
+    <!-- Centered login card -->
+    <section style="flex:1; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="
+        width:100%;
+        max-width:380px;
+        background:#ffffff;
+        border-radius:16px;
+        padding:24px 20px;
+        box-shadow:0 14px 35px rgba(0,0,0,0.25);
+      ">
+        <h1 style="text-align:center; margin:0 0 16px; color:#007bff; font-size:24px;">
+          Provider Login
+        </h1>
+
+        <label style="display:block; margin-top:10px; font-weight:600;">Email</label>
+        <input
+          type="email"
+          id="provLoginEmail"
+          placeholder="provider@example.com"
+          required
+          style="width:100%; padding:9px 11px; margin-top:4px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.95rem; box-sizing:border-box;"
+        />
+
+        <label style="display:block; margin-top:12px; font-weight:600;">Password</label>
+        <input
+          type="password"
+          id="provLoginPassword"
+          placeholder="Your password"
+          required
+          style="width:100%; padding:9px 11px; margin-top:4px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.95rem; box-sizing:border-box;"
+        />
+
+        <button
+          type="button"
+          onclick="realProviderLogin()"
+          style="
+            width:100%;
+            margin-top:16px;
+            padding:10px 0;
+            border:none;
+            border-radius:8px;
+            background:#007bff;
+            color:#fff;
+            font-weight:600;
+            font-size:1rem;
+            cursor:pointer;
+          "
+        >
+          Login
+        </button>
+
+        <p style="margin-top:12px; font-size:0.9rem; text-align:center;">
+          New user?
+          <a href="provider-register.html" style="color:#007bff; text-decoration:none; font-weight:600;">
+            Create an account
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <footer style="text-align:center; padding:10px 0; color:#ffffff; font-size:0.85rem;">
+    &copy; 2025 Local Service Finder
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyD_H3dhzIdvZ1G5zCjnCwei3q3kQd88mZA",
+      authDomain: "local-service-finder-58e71.firebaseapp.com",
+      projectId: "local-service-finder-58e71",
+      storageBucket: "local-service-finder-58e71.appspot.com",
+      messagingSenderId: "47279951698",
+      appId: "1:47279951698:web:0e6f0157598ad8ab2db48b",
+      measurementId: "G-ZCWVYQPT9K"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    const db = firebase.firestore();
+  </script>
+
+  <script src="index.js"></script>
+</body>
+</html>

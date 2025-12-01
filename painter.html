@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painter Services - Local Service Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-bg">
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main style="max-width:900px; margin:20px auto; background:#fff; border-radius:12px; padding:20px;">
+      <h1>Painter Services Near You</h1>
+
+      <section style="margin-bottom:20px;">
+        <p>Hire professional painters for interior, exterior, wall design and repainting work.</p>
+      </section>
+
+      <div style="margin:10px 0 20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <input
+          type="text"
+          id="cityFilter"
+          placeholder="Enter city to filter (optional)"
+          style="flex:1; min-width:200px; padding:8px; border-radius:8px; border:1px solid #cbd5e1;"
+        />
+        <button class="btn" type="button" onclick="loadProvidersFor('Painter')">
+          Search
+        </button>
+      </div>
+
+      <div id="providersList"></div>
+    </main>
+  </div>
+
+  <footer>&copy; 2025 Local Service Finder</footer>
+
+  <!-- Firebase + Firestore + index.js -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyD_H3dhzIdvZ1G5zCjnCwei3q3kQd88mZA",
+      authDomain: "local-service-finder-58e71.firebaseapp.com",
+      projectId: "local-service-finder-58e71",
+      storageBucket: "local-service-finder-58e71.appspot.com",
+      messagingSenderId: "47279951698",
+      appId: "1:47279951698:web:0e6f0157598ad8ab2db48b",
+      measurementId: "G-ZCWVYQPT9K"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProvidersFor('Painter');
+    });
+  </script>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Service Finder</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* sirf index page ke liye layout */
+    html, body {
+      height: 100%;
+    }
+    body.index-layout {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.index-layout .container {
+      flex: 1;
+    }
+  </style>
+</head>
+<body class="index-layout">
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="user-login.html">User Login</a>
+      <a href="provider-login.html">Provider Login</a>
+    </nav>
+
+    <h1>Local Service Finder</h1>
+    <p style="text-align:center; font-size:1.1rem;">
+      Find trusted local services like Plumber, Electrician, Home Tutor and Carpenter near you.
+    </p>
+
+    <div style="text-align:center; margin: 30px;">
+      <a href="dashboard.html" class="btn">View All Services</a>
+    </div>
+
+    <div class="service-grid" style="max-width:800px; margin:auto;">
+      <div class="card">
+        <h3>🚿 Plumber</h3>
+        <p>Leak repair, pipe fitting, bathroom work.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Electrician</h3>
+        <p>Wiring, fan/AC fitting, electrical repair.</p>
+      </div>
+      <div class="card">
+        <h3>📚 Home Tutor</h3>
+        <p>Home tuition for school/college students.</p>
+      </div>
+      <div class="card">
+        <h3>🔨 Carpenter</h3>
+        <p>Furniture making and repair services.</p>
+      </div>
+      <div class="card">
+        <h3>🧹 Cleaning</h3>
+        <p>Clean, Quics, fast.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Painter</h3>
+        <p>No Mess, Just relax</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Local Service Finder
+  </footer>
+</body>
+</html>
